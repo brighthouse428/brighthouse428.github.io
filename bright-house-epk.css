@@ -77,3 +77,7 @@
 /* Original chrome BH logo above the EPK hero title; keep the Syne wordmark. */
 .epk-hero-logo{display:block;width:clamp(115px,10vw,150px);height:auto;object-fit:contain;mix-blend-mode:multiply;margin:0 0 29px}
 @media(max-width:700px){.epk-hero-logo{width:125px;margin-bottom:23px}}
+
+/* Keep the large documentary photo and its small credit, without a promotional caption. */
+.epk-feature{padding-bottom:58px}
+@media(max-width:700px){.epk-feature{padding-bottom:48px}}
