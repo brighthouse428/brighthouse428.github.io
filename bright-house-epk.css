@@ -149,3 +149,13 @@
 
 /* Photo archive keeps only the quiet section number; gallery follows underneath. */
 .bh-epk .epk-gallery-head{margin-bottom:25px}
+
+/* Editorial left alignment for the large discography and video headings. */
+.bh-epk .epk-music .epk-section-heading,
+.bh-epk .epk-video .epk-section-heading{display:block;text-align:left;margin-bottom:48px}
+.bh-epk .epk-music .epk-section-heading h2,
+.bh-epk .epk-video .epk-section-heading h2{margin:17px 0 0;text-align:left;max-width:100%}
+@media(max-width:700px){
+ .bh-epk .epk-music .epk-section-heading,
+ .bh-epk .epk-video .epk-section-heading{margin-bottom:32px}
+}
