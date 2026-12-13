@@ -80,3 +80,19 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .hero h1{font-size:clamp(57px,11vw,84px)}
 .page-top h1{font-size:clamp(39px,8vw,60px)}
 }
+
+/* HERO: compact artist statement and verified Notion references */
+.hero-aside{padding-top:52px;padding-bottom:44px;gap:26px}
+.hero-photo-holder{flex:none}
+.hero-aside-intro{z-index:1;position:relative;width:min(100%,350px);margin:0 auto;text-align:left;color:#25344a}
+.hero-prompt{font-size:clamp(14px,1.3vw,17px);font-weight:500;margin:0 0 6px;line-height:1.65;word-break:keep-all}
+.hero-mini-bio{margin:0 0 17px;font-size:12px;line-height:1.8;color:#596b83;word-break:keep-all}
+.hero-resource-links{display:flex;gap:20px;flex-wrap:wrap}
+.hero-resource-links a{display:inline-flex;gap:9px;border-bottom:1px solid #7085a3;padding-bottom:5px;color:#364a65;font-size:10px;letter-spacing:.065em;font-weight:600}
+.hero-resource-links a:hover{color:#0d1c31}
+.hero-main{padding-bottom:75px}
+@media(max-width:750px){
+.hero-aside{padding:45px 25px 50px;gap:25px}
+.hero-aside-intro{width:min(100%,320px)}
+.hero-main{padding-bottom:60px}
+}
