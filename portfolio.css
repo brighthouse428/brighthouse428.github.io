@@ -189,11 +189,19 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .contact-strip h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.035em}
 @media(max-width:700px){.contact-strip h2{font-size:clamp(30px,7vw,40px)}}
 
-/* Korean display headings only: SUIT SemiBold (600).
-   Apply to Hangul glyphs only; Latin display text continues to use Syne. */
+/* Korean headline typography: SUIT 600 for large headings, SUIT 400 for work/archive titles.
+   unicode-range preserves the original Syne typeface for all Latin glyphs. */
 @font-face{
   font-family:"SUIT Korean Display";
-  src:url("https://cdn.jsdelivr.net/gh/fonts-archive/SUIT/SUIT-SemiBold.woff2") format("woff2");
+  src:url("https://cdn.jsdelivr.net/gh/fonts-archive/SUIT@main/SUIT-SemiBold.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF,U+A960-A97F,U+D7B0-D7FF;
+}
+@font-face{
+  font-family:"SUIT Korean Record";
+  src:url("https://cdn.jsdelivr.net/gh/fonts-archive/SUIT@main/SUIT-Regular.woff2") format("woff2");
   font-style:normal;
   font-weight:100 900;
   font-display:swap;
@@ -201,6 +209,13 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 }
 .hero h1,.page-top h1,.section-heading h2,.heading-row h2,
 .about-strip h2,.contact-strip h2,.music-info h2,.music-project h2,
-.feature-copy h2,.visual-feature h2,.work-detail h1{
+.feature-copy h2,.visual-feature h2,.work-detail h1,
+.practice-card h3,.cv-accordion>summary{
   font-family:"SUIT Korean Display",var(--font-display),"Syne",sans-serif;
+}
+/* Archive titles only; descriptive text, dates, roles and link labels are untouched. */
+.record h3,.media-card h3,.video-art-title h3{
+  font-family:"SUIT Korean Record",var(--font-display),"Syne",sans-serif;
+  font-weight:400;
+  letter-spacing:-.035em;
 }
