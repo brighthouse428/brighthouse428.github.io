@@ -20,7 +20,7 @@ function render(){
  }
  const acts=el("workActions");acts.replaceChildren();
  if(work.url){const a=document.createElement("a");a.href=work.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=D.labels[lang].projectOriginal+" ↗";acts.append(a)}
- el("workNote").textContent=D.labels[lang].projectArchiveNote;
+ el("workNote").textContent=work.url?D.labels[lang].projectArchiveNote:"";
  el("workBack").textContent=lang==="ko"?"← Media Art로 돌아가기":"← Back to Media Art";
 }
 for(const langKey of ["ko","en"])el(langKey+"Btn").addEventListener("click",()=>{lang=langKey;try{localStorage.setItem("khw-language",lang)}catch{}render()});
