@@ -55,3 +55,28 @@ body{font-family:"Pretendard","Noto Sans KR",sans-serif}
   .hero h1{font-size:clamp(64px,12vw,91px)}
   .page-top h1{font-size:clamp(43px,8.5vw,64px)}
 }
+
+/* SITEWIDE SYNE TYPOGRAPHY — requested option 04 */
+:root { --font-display: "Syne", "Pretendard", "Noto Sans KR", sans-serif; }
+html,body,button,input,textarea,select {
+  font-family:var(--font-display);
+}
+body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,.underlink,.footer,.hero-caption,.page-descr,.about-strip p,.contact-strip p,.music-info>p,.media-card .desc,.media-card .meta,.visual-feature p,
+.hero h1,.page-top h1,.section-heading h2,.about-strip h2,.contact-strip h2,.music-info h2,.heading-row h2,.music-project h2,.feature-copy h2,.vj-year,.practice-card h3,.media-card h3,.record h3,.cv h2,.hero-statement,.page-lead {
+  font-family:var(--font-display);
+  font-synthesis:none;
+}
+.hero h1,.page-top h1,.section-heading h2,.about-strip h2,.contact-strip h2,.music-info h2,.heading-row h2,.practice-card h3,.media-card h3 {
+  font-weight:500;
+  letter-spacing:-.055em;
+}
+.hero h1 {font-size:clamp(56px,6vw,94px);line-height:1.02}
+.page-top h1{font-size:clamp(43px,5.3vw,78px);line-height:1.14}
+.section-heading h2{font-size:clamp(34px,4vw,60px)}
+.heading-row h2{font-size:clamp(30px,3.6vw,50px)}
+.practice-card h3{font-size:clamp(23px,2.3vw,34px)}
+.media-card h3{font-size:clamp(21px,2.1vw,28px)}
+@media(max-width:750px){
+.hero h1{font-size:clamp(57px,11vw,84px)}
+.page-top h1{font-size:clamp(39px,8vw,60px)}
+}
