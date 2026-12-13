@@ -81,3 +81,25 @@
 /* Keep the large documentary photo and its small credit, without a promotional caption. */
 .epk-feature{padding-bottom:58px}
 @media(max-width:700px){.epk-feature{padding-bottom:48px}}
+
+/* EPK hero scale correction: .bh-epk img previously overrode the logo width
+   (forcing it to 100% of the text column). Keep both elements intentionally compact. */
+.bh-epk .epk-hero-logo{width:116px;max-width:116px;height:auto;flex:none;margin:0 0 22px;object-fit:contain}
+.bh-epk .epk-hero{min-height:540px;grid-template-columns:1.08fr .92fr}
+.bh-epk .epk-hero-copy{padding:55px clamp(30px,5vw,90px);min-width:0}
+.bh-epk .epk-hero h1{font-size:clamp(57px,6vw,103px);margin:20px 0 24px}
+.bh-epk .epk-hero-photo{min-height:540px;height:540px}
+.bh-epk .epk-hero-photo img{object-position:center 28%}
+.bh-epk .epk-lede{margin:21px 0 27px}
+@media(max-width:1020px) and (min-width:701px){
+ .bh-epk .epk-hero{min-height:500px;grid-template-columns:1fr 1fr}
+ .bh-epk .epk-hero-photo{height:500px;min-height:500px}
+ .bh-epk .epk-hero h1{font-size:clamp(53px,6vw,78px)}
+}
+@media(max-width:700px){
+ .bh-epk .epk-hero{display:flex;flex-direction:column-reverse;min-height:0}
+ .bh-epk .epk-hero-photo{height:430px;min-height:0}
+ .bh-epk .epk-hero-copy{padding:40px 25px 55px}
+ .bh-epk .epk-hero-logo{width:100px;max-width:100px;margin-bottom:20px}
+ .bh-epk .epk-hero h1{font-size:clamp(57px,13vw,82px);margin:20px 0}
+}
