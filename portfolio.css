@@ -136,3 +136,21 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .media-exhibition .exhibition-links a{font-size:11px;border-bottom:1px solid #7a8ba2;padding-bottom:3px}
 .media-exhibition-footer{font-size:12px;color:#778399;margin-top:30px}
 @media(max-width:750px){.media-exhibition .record{grid-template-columns:65px minmax(0,1fr);gap:13px}}
+
+/* Video Art / Moving Image — verified direct embeds and source notes */
+.video-art-entry{padding:24px 0;border-bottom:1px solid var(--line)}
+.video-art-head{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(160px,.33fr);align-items:start;gap:22px}
+.video-art-year{font-size:11px;color:#78879b;padding-top:7px}
+.video-art-title h3{font-size:18px;font-weight:500;line-height:1.4;letter-spacing:-.03em;margin:0 0 6px}
+.video-art-title p{font-size:12px;color:#68768a;margin:0;line-height:1.7}
+.video-art-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;padding-top:4px}
+.video-art-actions a{font-size:11px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.video-art-available{font-size:10px;color:#596c89;letter-spacing:.02em}
+.video-art-preview{margin:20px 0 3px 122px;max-width:640px;aspect-ratio:16/9;overflow:hidden;background:#151a25}
+.video-art-preview button,.video-art-preview iframe{display:block;width:100%;height:100%;border:0}
+.video-art-play{position:relative;background:#151a25;padding:0;cursor:pointer}
+.video-art-play img{width:100%;height:100%;object-fit:cover;opacity:.86;transition:opacity .2s}
+.video-art-play:hover img{opacity:1}
+.video-art-play-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:white;background:#172033bd;font-size:21px;padding-left:3px}
+@media(max-width:750px){.video-art-head{grid-template-columns:54px minmax(0,1fr);gap:10px}.video-art-actions{grid-column:2;justify-content:flex-start}.video-art-preview{margin-left:64px}.video-art-title h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.video-art-play img{transition:none}}

@@ -57,7 +57,28 @@ function renderMedia(){
   if(exhibits)exhibits.innerHTML=(D.exhibitions||[]).map(x=>
     '<div class="record exhibition-entry"><time>'+e(x.year)+'</time><div><h3>'+e(tr(x.title))+'</h3><p class="exhibition-place">'+e(tr(x.venue))+(x.date?' · '+e(x.date):"")+'</p><div class="exhibition-links">'+(x.links||[]).map(v=>link(v.url,tr(v.label))).join("")+'</div></div></div>'
   ).join("");
-  const list=one("#videoWorks");if(list)list.innerHTML=D.video.map(x=>record({...x,project:tr(x.role)})).join("");
+  
+const list=one("#videoWorks");
+if(list){
+  list.innerHTML=D.video.map((x,i)=>{
+    const title=e(tr(x.title)),role=e(tr(x.role)),year=e(x.year);
+    const direct=x.youtubeId&&/^[a-zA-Z0-9_-]{11}$/.test(x.youtubeId);
+    const video=direct?'<div class="video-art-preview"><button type="button" class="video-art-play" data-youtube="'+e(x.youtubeId)+'" aria-label="'+e(D.labels[lang].playVideoHere)+' — '+title+'"><img src="'+e(x.preview)+'" alt="" loading="lazy"><span class="video-art-play-symbol" aria-hidden="true">▶</span></button></div>':'';
+    const visit=x.url?link(x.url,D.labels[lang].sourceBlog,"video-art-source"):"";
+    return '<article class="video-art-entry"><div class="video-art-head"><span class="video-art-year">'+year+'</span><div class="video-art-title"><h3>'+title+'</h3><p>'+role+'</p></div><div class="video-art-actions">'+(direct?'<span class="video-art-available">'+e(D.labels[lang].playVideoHere)+'</span>':'')+visit+'</div></div>'+video+'</article>';
+  }).join("");
+  all(".video-art-play").forEach(button=>button.addEventListener("click",()=>{
+    const id=button.dataset.youtube;if(!/^[\w-]{11}$/.test(id))return;
+    const iframe=document.createElement("iframe");
+    iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";
+    iframe.title=button.getAttribute("aria-label")||"Video art";
+    iframe.allow="autoplay;encrypted-media;picture-in-picture;fullscreen";
+    iframe.allowFullscreen=true;
+    iframe.setAttribute("loading","lazy");
+    button.replaceWith(iframe);
+  }));
+}
+
 }
 function renderVj(){const root=one("#vjRecords");if(!root)return;const years=Array.from(new Set(D.vj.map(x=>x.year))).sort((a,b)=>b-a);root.innerHTML=years.map(y=>'<h3 class="vj-year">'+y+'</h3><div class="record-list">'+D.vj.filter(x=>x.year===y).map(x=>'<div class="record vj-record"><span class="date">'+e(x.date)+'</span><h3>'+e(tr(x.title))+'</h3><span class="venue">'+e(tr(x.loc))+'</span><span class="role">'+e(tr(x.role))+'</span></div>').join("")+'</div>').join("")}
 function localize(){document.documentElement.lang=lang;all("[data-t]").forEach(el=>{let val=D.labels[lang][el.dataset.t];if(typeof val==="string"){if(val.includes("<br>"))el.innerHTML=val;else el.textContent=val}});one("#koBtn")?.setAttribute("aria-pressed",String(lang==="ko"));one("#enBtn")?.setAttribute("aria-pressed",String(lang==="en"));renderMusic();renderMedia();renderVj()}
