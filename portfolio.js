@@ -62,7 +62,7 @@ const list=one("#videoWorks");
 if(list){
   list.innerHTML=D.video.map(x=>{
     const name=e(tr(x.title));
-    const workUrl="work.html?id="+encodeURIComponent(x.slug);
+    const workUrl=x.url||("work.html?id="+encodeURIComponent(x.slug));
     const preview=x.slug==="holy-garden"||x.slug==="time-again";
     const hasVideo=preview&&x.youtubeId&&/^[a-zA-Z0-9_-]{11}$/.test(x.youtubeId);
     const movie=hasVideo?'<div class="video-art-preview"><button type="button" class="video-art-play" data-youtube="'+e(x.youtubeId)+'" aria-label="'+e(D.labels[lang].playVideoHere)+' — '+name+'"><img src="'+e(x.preview)+'" loading="lazy" alt=""><span class="video-art-play-symbol" aria-hidden="true">▶</span></button></div>':'';
