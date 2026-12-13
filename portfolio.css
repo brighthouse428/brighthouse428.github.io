@@ -199,15 +199,10 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
   font-display:swap;
   unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF,U+A960-A97F,U+D7B0-D7FF;
 }
-/* Large and bold display titles: Korean letters use UnGraphic; English stays Syne. */
+/* UnGraphic applies to large section/project display headings only.
+   Individual activity, archive and résumé entries retain their former typography. */
 .hero h1,.page-top h1,.section-heading h2,.heading-row h2,
 .about-strip h2,.contact-strip h2,.music-info h2,.music-project h2,
-.feature-copy h2,.practice-card h3,.media-card h3,.vj-year,
-.visual-feature h2,.media-cover .cover-title,.work-detail h1,
-.cv-education-list h3,.cv-accordion>summary{
+.feature-copy h2,.visual-feature h2,.work-detail h1{
   font-family:"UnGraphic Korean Titles",var(--font-display),"Syne",sans-serif;
-}
-/* Smaller archive and résumé headings retain their existing Latin font. */
-.record h3,.cv h2,.video-art-title h3,.music-heading{
-  font-family:"UnGraphic Korean Titles","Pretendard","Noto Sans KR",sans-serif;
 }
