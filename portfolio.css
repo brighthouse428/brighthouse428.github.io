@@ -110,3 +110,11 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .hero-resource-links{gap:6px}
 .hero-resource-links a{font-size:8px}
 }
+
+/* About CV — full education and workshops from artist's Notion */
+.cv-education-list{margin:22px 0 34px}
+.cv-education-list h3{font-family:var(--font-display);font-size:15px;font-weight:600;margin:0 0 14px}
+.cv-education-list .education-entry{grid-template-columns:95px minmax(0,1fr) auto;align-items:start;line-height:1.7;column-gap:18px}
+.cv-education-list .cv-source-link{font-size:18px;align-self:center;text-decoration:none;color:var(--ink,#202835);padding:0 4px}
+.cv-education-list .cv-source-link:hover{opacity:.55}
+@media(max-width:750px){.cv-education-list .education-entry{grid-template-columns:79px minmax(0,1fr) auto;gap:10px;font-size:12px}}
