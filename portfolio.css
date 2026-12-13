@@ -184,3 +184,7 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .cv-accordion-content{padding:0 4px 16px}
 .cv-accordion-content .education-entry:first-child{border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.cv-accordion-chevron{transition:none}}
+
+/* Home contact: smaller heading while retaining the original section layout. */
+.contact-strip h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.035em}
+@media(max-width:700px){.contact-strip h2{font-size:clamp(30px,7vw,40px)}}
