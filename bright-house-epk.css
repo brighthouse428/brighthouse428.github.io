@@ -103,3 +103,20 @@
  .bh-epk .epk-hero-logo{width:100px;max-width:100px;margin-bottom:20px}
  .bh-epk .epk-hero h1{font-size:clamp(57px,13vw,82px);margin:20px 0}
 }
+
+/* Brand-first EPK hero: chrome logo replaces the oversized Syne headline. */
+.bh-epk .epk-hero h1.epk-visually-hidden{
+ position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
+ clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;
+ padding:0!important;margin:-1px!important;border:0!important;
+}
+.bh-epk .epk-hero .epk-logo-wordmark{
+ display:block;width:min(340px,100%);max-width:100%;height:auto;flex:0 0 auto;
+ margin:28px 0 29px;object-fit:contain;mix-blend-mode:multiply;
+}
+@media(max-width:1020px) and (min-width:701px){
+ .bh-epk .epk-hero .epk-logo-wordmark{width:min(290px,100%)}
+}
+@media(max-width:700px){
+ .bh-epk .epk-hero .epk-logo-wordmark{width:min(270px,82vw);margin:25px 0 24px}
+}
