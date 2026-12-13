@@ -189,20 +189,18 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .contact-strip h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.035em}
 @media(max-width:700px){.contact-strip h2{font-size:clamp(30px,7vw,40px)}}
 
-/* Korean-only display glyphs: UnGraphic Bold; Latin stays in the existing Syne display face.
-   Source: open-source Un-Fonts core, GPL-2.0, linked from jsDelivr's GitHub mirror. */
+/* Korean display headings only: SUIT SemiBold (600).
+   Apply to Hangul glyphs only; Latin display text continues to use Syne. */
 @font-face{
-  font-family:"UnGraphic Korean Titles";
-  src:url("https://cdn.jsdelivr.net/gh/deepin-community/fonts-unfonts-core@master/UnGraphicBold.ttf") format("truetype");
+  font-family:"SUIT Korean Display";
+  src:url("https://cdn.jsdelivr.net/gh/fonts-archive/SUIT/SUIT-SemiBold.woff2") format("woff2");
   font-style:normal;
   font-weight:100 900;
   font-display:swap;
   unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF,U+A960-A97F,U+D7B0-D7FF;
 }
-/* UnGraphic applies to large section/project display headings only.
-   Individual activity, archive and résumé entries retain their former typography. */
 .hero h1,.page-top h1,.section-heading h2,.heading-row h2,
 .about-strip h2,.contact-strip h2,.music-info h2,.music-project h2,
 .feature-copy h2,.visual-feature h2,.work-detail h1{
-  font-family:"UnGraphic Korean Titles",var(--font-display),"Syne",sans-serif;
+  font-family:"SUIT Korean Display",var(--font-display),"Syne",sans-serif;
 }
