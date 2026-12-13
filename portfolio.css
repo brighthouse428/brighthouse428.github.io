@@ -173,3 +173,14 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .cv-award-link{grid-template-columns:58px minmax(0,1fr) auto;align-items:center}
 .cv-award-link .cv-source-link{justify-self:end;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:inherit;font-size:12px;border-bottom:1px solid currentColor;padding-bottom:4px}
 @media(max-width:600px){.cv-award-link{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.cv-award-link .cv-source-link{font-size:11px}}
+
+/* About: accessible native collapsible teaching/workshop history */
+.cv-accordion{margin:12px 0;border-top:1px solid var(--line)}
+.cv-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;padding:18px 4px;font-family:var(--font-display);font-size:16px;font-weight:600}
+.cv-accordion>summary::-webkit-details-marker{display:none}
+.cv-accordion>summary:focus-visible{outline:2px solid #658ac5;outline-offset:3px}
+.cv-accordion-chevron{width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:5px}
+.cv-accordion[open] .cv-accordion-chevron{transform:rotate(225deg)}
+.cv-accordion-content{padding:0 4px 16px}
+.cv-accordion-content .education-entry:first-child{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.cv-accordion-chevron{transition:none}}
