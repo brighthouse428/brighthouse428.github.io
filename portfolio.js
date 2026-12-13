@@ -63,13 +63,13 @@ if(list){
   list.innerHTML=D.video.map(x=>{
     const name=e(tr(x.title));
     const workUrl="work.html?id="+encodeURIComponent(x.slug);
-    const preview=x.slug==="time-again"||x.slug==="holy-garden";
+    const preview=x.slug==="holy-garden"||x.slug==="time-again";
     const hasVideo=preview&&x.youtubeId&&/^[a-zA-Z0-9_-]{11}$/.test(x.youtubeId);
     const movie=hasVideo?'<div class="video-art-preview"><button type="button" class="video-art-play" data-youtube="'+e(x.youtubeId)+'" aria-label="'+e(D.labels[lang].playVideoHere)+' — '+name+'"><img src="'+e(x.preview)+'" loading="lazy" alt=""><span class="video-art-play-symbol" aria-hidden="true">▶</span></button></div>':'';
-    return '<article class="video-art-compact"><div class="record"><time>'+e(x.year)+'</time><div><h3>'+name+'</h3>'+(preview?'<span class="inline-video-label">'+e(D.labels[lang].playVideoHere)+'</span>':'')+'</div><p>'+e(tr(x.role))+'</p><a href="'+e(workUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' — '+e(D.labels[lang].projectDetails)+'">↗</a></div>'+movie+'</article>';
+    return '<article class="video-art-compact"><div class="record"><time>'+e(x.year)+'</time><div><h3>'+name+'</h3>'+(preview?'<span class="inline-video-label">'+e(hasVideo?D.labels[lang].playVideoHere:D.labels[lang].projectDetails)+'</span>':'')+'</div><p>'+e(tr(x.role))+'</p><a href="'+e(workUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' — '+e(D.labels[lang].projectDetails)+'">↗</a></div>'+movie+'</article>';
   }).join("");
   all(".video-art-play").forEach(button=>button.addEventListener("click",()=>{
-    const id=button.dataset.youtube;if(!/^[\\w-]{11}$/.test(id))return;
+    const id=button.dataset.youtube;if(!/^[a-zA-Z0-9_-]{11}$/.test(id))return;
     const iframe=document.createElement("iframe");
     iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";
     iframe.title=button.getAttribute("aria-label")||"Video art";
