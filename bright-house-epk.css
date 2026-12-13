@@ -131,3 +131,18 @@
 .bh-epk .epk-profile-links svg{display:block;flex:0 0 auto}
 .bh-epk .epk-about .epk-details{margin-top:22px}
 @media(max-width:700px){.bh-epk .epk-profile-links{gap:17px}.bh-epk .epk-profile-links a{font-size:11px}.bh-epk .epk-brand{font-size:13px}}
+
+/* Place official channel links immediately below the hero portrait, not inside About. */
+.bh-epk .epk-hero-media{min-width:0;display:flex;flex-direction:column;background:#e7edf7}
+.bh-epk .epk-hero-media .epk-profile-links{
+ margin:0;padding:16px 24px;min-height:65px;border-top:0;
+ border-bottom:0;display:flex;align-items:center;justify-content:flex-start;
+ gap:clamp(15px,2vw,28px);background:#e7edf7;
+}
+.bh-epk .epk-hero-media .epk-profile-links a{font-size:12px}
+.bh-epk .epk-about .epk-details{margin-top:48px}
+@media(max-width:700px){
+ .bh-epk .epk-hero-media{width:100%}
+ .bh-epk .epk-hero-media .epk-profile-links{padding:15px 22px;gap:18px;min-height:60px}
+ .bh-epk .epk-hero-media .epk-profile-links a{font-size:11px}
+}
