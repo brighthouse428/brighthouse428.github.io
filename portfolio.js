@@ -14,10 +14,50 @@ const p=one("#musicPerformances");if(p)p.innerHTML=D.music.performance.map(x=>re
 const a=one("#albumArchive");if(a)a.innerHTML=D.music.archive.map(x=>record(x)).join("");
 }
 function videoEmbed(media,button){const id=media.video;if(!/^[\w-]{11}$/.test(id))return;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";frame.allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture;web-share";frame.allowFullscreen=true;frame.title=tr(media.title);frame.style.cssText="width:100%;height:100%;min-height:300px;border:0;position:absolute;inset:0";button.parentNode.appendChild(frame);button.remove()}
-function renderMedia(){const holder=one("#mediaWorks");if(!holder)return;
-holder.innerHTML=D.media.map((m,i)=>{const title=tr(m.title),hasYoutube=Boolean(m.video);const visual=m.image?'<img loading="lazy" src="'+e(m.image)+'" alt="'+e(m.imageNote||"Exhibition section archive photograph")+'">':'<span class="cover-title">'+e(title)+'</span>';return '<article class="media-card"><div class="media-cover">'+visual+(m.image?'<span class="image-note">SECTION ARCHIVE PHOTO</span>':'')+'</div><h3>'+e(title)+'</h3><p class="meta">'+e(m.year)+' / '+e(tr(m.role))+'</p><p class="desc">'+e(tr(m.desc))+'</p><div class="link-row">'+link(m.url,D.labels[lang].projectLink)+((hasYoutube&&m.url?.includes("youtube.com"))?'<button type="button" class="video-play" data-video="'+e(m.video)+'" data-id="'+e(m.id)+'">'+e(D.labels[lang].video)+' ▶</button>':'')+'</div></article>'}).join("");
-all(".video-play").forEach(b=>b.addEventListener("click",()=>{const m=D.media.find(x=>x.id===b.dataset.id);if(!m)return;const cover=b.closest(".media-card").querySelector(".media-cover");cover.replaceChildren();cover.style.padding="0";cover.style.background="#000";cover.style.aspectRatio="16/9";cover.style.height="auto";const iframe=document.createElement("iframe");iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.video)+"?autoplay=1";iframe.title=tr(m.title);iframe.allow="autoplay;encrypted-media;picture-in-picture";iframe.allowFullscreen=true;iframe.style.cssText="width:100%;height:100%;min-height:270px;aspect-ratio:16/9;border:0;display:block";cover.appendChild(iframe);b.remove()}));
-const list=one("#videoWorks");if(list)list.innerHTML=D.video.map(x=>record({...x,project:tr(x.role)})).join("");
+
+const imageChunkCache=new Map();
+async function loadChunkedImage(key,count){
+  if(imageChunkCache.has(key))return imageChunkCache.get(key);
+  const promise=(async()=>{
+    const chunkPaths=Array.from({length:count},(_,i)=>"assets/media/dancing-parts/part"+String(i+1).padStart(2,"0")+".txt");
+    const texts=await Promise.all(chunkPaths.map(async path=>{const r=await fetch(path);if(!r.ok)throw Error("Image part unavailable: "+path);return r.text()}));
+    const binary=atob(texts.join(""));
+    const bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes],{type:"image/png"}));
+  })();
+  imageChunkCache.set(key,promise);
+  return promise;
+}
+function renderMedia(){
+  const holder=one("#mediaWorks");if(!holder)return;
+  holder.innerHTML=D.media.map((m,i)=>{
+    const title=tr(m.title);
+    const alt=e(tr(m.imageAlt)||title);
+    const visual=m.image?'<img loading="lazy" src="'+e(m.image)+'" alt="'+alt+'">':m.imageChunks?'<img class="chunked-image" data-chunk-count="'+m.imageChunks+'" data-chunk-key="'+e(m.id)+'" alt="'+alt+'">':'<span class="cover-title">'+e(title)+'</span>';
+    const videoButton=m.video?'<button type="button" class="video-play" data-id="'+e(m.id)+'">'+e(m.id==="drawing"?D.labels[lang].watchPerformance:D.labels[lang].workWatch)+' ▶</button>':"";
+    const youtubeLink=m.videoUrl?link(m.videoUrl,m.id==="drawing"?D.labels[lang].watchPerformance:D.labels[lang].workWatch,"media-text-link"):"";
+    const detailLinks=(m.links||[]).map(v=>link(v.url,tr(v.label),"media-text-link")).join("");
+    return '<article class="media-card"><div class="media-cover">'+visual+'</div><div class="media-item-number">'+String(i+1).padStart(2,"0")+'</div><h3>'+e(title)+'</h3><p class="meta">'+e(m.year)+' / '+e(tr(m.role))+'</p><p class="desc">'+e(tr(m.desc))+'</p><div class="link-row">'+youtubeLink+detailLinks+videoButton+'</div></article>';
+  }).join("");
+  all(".chunked-image").forEach(img=>{
+    loadChunkedImage(img.dataset.chunkKey,Number(img.dataset.chunkCount)).then(src=>{if(img.isConnected)img.src=src}).catch(()=>{img.alt+=" — image unavailable";img.classList.add("image-load-failed")});
+  });
+  all(".video-play").forEach(b=>b.addEventListener("click",()=>{
+    const m=D.media.find(x=>x.id===b.dataset.id);if(!m)return;
+    const cover=b.closest(".media-card").querySelector(".media-cover");
+    cover.replaceChildren();cover.style.padding="0";cover.style.background="#000";cover.style.aspectRatio="16/9";cover.style.height="auto";
+    const iframe=document.createElement("iframe");
+    iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.video)+"?autoplay=1";
+    iframe.title=tr(m.title);iframe.allow="autoplay;encrypted-media;picture-in-picture";iframe.allowFullscreen=true;
+    iframe.style.cssText="width:100%;height:100%;min-height:270px;aspect-ratio:16/9;border:0;display:block";
+    cover.appendChild(iframe);b.remove();
+  }));
+  const exhibits=one("#exhibitionRecords");
+  if(exhibits)exhibits.innerHTML=(D.exhibitions||[]).map(x=>
+    '<div class="record exhibition-entry"><time>'+e(x.year)+'</time><div><h3>'+e(tr(x.title))+'</h3><p class="exhibition-place">'+e(tr(x.venue))+(x.date?' · '+e(x.date):"")+'</p><div class="exhibition-links">'+(x.links||[]).map(v=>link(v.url,tr(v.label))).join("")+'</div></div></div>'
+  ).join("");
+  const list=one("#videoWorks");if(list)list.innerHTML=D.video.map(x=>record({...x,project:tr(x.role)})).join("");
 }
 function renderVj(){const root=one("#vjRecords");if(!root)return;const years=Array.from(new Set(D.vj.map(x=>x.year))).sort((a,b)=>b-a);root.innerHTML=years.map(y=>'<h3 class="vj-year">'+y+'</h3><div class="record-list">'+D.vj.filter(x=>x.year===y).map(x=>'<div class="record vj-record"><span class="date">'+e(x.date)+'</span><h3>'+e(tr(x.title))+'</h3><span class="venue">'+e(tr(x.loc))+'</span><span class="role">'+e(tr(x.role))+'</span></div>').join("")+'</div>').join("")}
 function localize(){document.documentElement.lang=lang;all("[data-t]").forEach(el=>{let val=D.labels[lang][el.dataset.t];if(typeof val==="string"){if(val.includes("<br>"))el.innerHTML=val;else el.textContent=val}});one("#koBtn")?.setAttribute("aria-pressed",String(lang==="ko"));one("#enBtn")?.setAttribute("aria-pressed",String(lang==="en"));renderMusic();renderMedia();renderVj()}
