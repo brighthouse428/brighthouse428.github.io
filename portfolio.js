@@ -60,21 +60,21 @@ function renderMedia(){
   
 const list=one("#videoWorks");
 if(list){
-  list.innerHTML=D.video.map((x,i)=>{
-    const title=e(tr(x.title)),role=e(tr(x.role)),year=e(x.year);
-    const direct=x.youtubeId&&/^[a-zA-Z0-9_-]{11}$/.test(x.youtubeId);
-    const video=direct?'<div class="video-art-preview"><button type="button" class="video-art-play" data-youtube="'+e(x.youtubeId)+'" aria-label="'+e(D.labels[lang].playVideoHere)+' — '+title+'"><img src="'+e(x.preview)+'" alt="" loading="lazy"><span class="video-art-play-symbol" aria-hidden="true">▶</span></button></div>':'';
-    const visit=x.url?link(x.url,D.labels[lang].sourceBlog,"video-art-source"):"";
-    return '<article class="video-art-entry"><div class="video-art-head"><span class="video-art-year">'+year+'</span><div class="video-art-title"><h3>'+title+'</h3><p>'+role+'</p></div><div class="video-art-actions">'+(direct?'<span class="video-art-available">'+e(D.labels[lang].playVideoHere)+'</span>':'')+visit+'</div></div>'+video+'</article>';
+  list.innerHTML=D.video.map(x=>{
+    const name=e(tr(x.title));
+    const workUrl="work.html?id="+encodeURIComponent(x.slug);
+    const preview=x.slug==="time-again"||x.slug==="holy-garden";
+    const hasVideo=preview&&x.youtubeId&&/^[a-zA-Z0-9_-]{11}$/.test(x.youtubeId);
+    const movie=hasVideo?'<div class="video-art-preview"><button type="button" class="video-art-play" data-youtube="'+e(x.youtubeId)+'" aria-label="'+e(D.labels[lang].playVideoHere)+' — '+name+'"><img src="'+e(x.preview)+'" loading="lazy" alt=""><span class="video-art-play-symbol" aria-hidden="true">▶</span></button></div>':'';
+    return '<article class="video-art-compact"><div class="record"><time>'+e(x.year)+'</time><div><h3>'+name+'</h3>'+(preview?'<span class="inline-video-label">'+e(D.labels[lang].playVideoHere)+'</span>':'')+'</div><p>'+e(tr(x.role))+'</p><a href="'+e(workUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' — '+e(D.labels[lang].projectDetails)+'">↗</a></div>'+movie+'</article>';
   }).join("");
   all(".video-art-play").forEach(button=>button.addEventListener("click",()=>{
-    const id=button.dataset.youtube;if(!/^[\w-]{11}$/.test(id))return;
+    const id=button.dataset.youtube;if(!/^[\\w-]{11}$/.test(id))return;
     const iframe=document.createElement("iframe");
     iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";
     iframe.title=button.getAttribute("aria-label")||"Video art";
     iframe.allow="autoplay;encrypted-media;picture-in-picture;fullscreen";
-    iframe.allowFullscreen=true;
-    iframe.setAttribute("loading","lazy");
+    iframe.allowFullscreen=true;iframe.loading="lazy";
     button.replaceWith(iframe);
   }));
 }
