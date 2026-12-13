@@ -96,3 +96,17 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 .hero-aside-intro{width:min(100%,320px)}
 .hero-main{padding-bottom:60px}
 }
+
+/* Keep all three artist profile links on a single row */
+.hero-aside-intro{width:min(100%,440px)}
+.hero-resource-links{display:flex;flex-wrap:nowrap;gap:clamp(8px,1.2vw,18px);align-items:center;justify-content:flex-start}
+.hero-resource-links a{white-space:nowrap;flex:0 0 auto;gap:5px;font-size:clamp(8px,.68vw,10px);letter-spacing:.035em}
+@media(max-width:750px){
+.hero-aside-intro{width:min(100%,380px)}
+.hero-resource-links{gap:9px}
+.hero-resource-links a{font-size:9px;letter-spacing:0}
+}
+@media(max-width:375px){
+.hero-resource-links{gap:6px}
+.hero-resource-links a{font-size:8px}
+}
