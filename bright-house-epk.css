@@ -120,3 +120,14 @@
 @media(max-width:700px){
  .bh-epk .epk-hero .epk-logo-wordmark{width:min(270px,82vw);margin:25px 0 24px}
 }
+
+/* Compact project-specific header; official social destinations belong to artist profile. */
+.bh-epk .epk-brand{font-size:15px;letter-spacing:-.045em}
+.bh-epk .epk-brand small{font-size:8px;letter-spacing:.16em}
+.bh-epk .epk-profile-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);flex-wrap:wrap;margin:28px 0 0;padding:22px 0 4px;border-top:1px solid #c8cfda}
+.bh-epk .epk-profile-links a{display:inline-flex;align-items:center;gap:8px;color:#27354a;font-size:12px;letter-spacing:.015em;white-space:nowrap;text-decoration:none;transition:opacity .15s}
+.bh-epk .epk-profile-links a:hover{opacity:.6}
+.bh-epk .epk-profile-links a:focus-visible{outline:2px solid #587eaf;outline-offset:5px}
+.bh-epk .epk-profile-links svg{display:block;flex:0 0 auto}
+.bh-epk .epk-about .epk-details{margin-top:22px}
+@media(max-width:700px){.bh-epk .epk-profile-links{gap:17px}.bh-epk .epk-profile-links a{font-size:11px}.bh-epk .epk-brand{font-size:13px}}
