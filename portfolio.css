@@ -188,3 +188,26 @@ body,.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,
 /* Home contact: smaller heading while retaining the original section layout. */
 .contact-strip h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.035em}
 @media(max-width:700px){.contact-strip h2{font-size:clamp(30px,7vw,40px)}}
+
+/* Korean-only display glyphs: UnGraphic Bold; Latin stays in the existing Syne display face.
+   Source: open-source Un-Fonts core, GPL-2.0, linked from jsDelivr's GitHub mirror. */
+@font-face{
+  font-family:"UnGraphic Korean Titles";
+  src:url("https://cdn.jsdelivr.net/gh/deepin-community/fonts-unfonts-core@master/UnGraphicBold.ttf") format("truetype");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF,U+A960-A97F,U+D7B0-D7FF;
+}
+/* Large and bold display titles: Korean letters use UnGraphic; English stays Syne. */
+.hero h1,.page-top h1,.section-heading h2,.heading-row h2,
+.about-strip h2,.contact-strip h2,.music-info h2,.music-project h2,
+.feature-copy h2,.practice-card h3,.media-card h3,.vj-year,
+.visual-feature h2,.media-cover .cover-title,.work-detail h1,
+.cv-education-list h3,.cv-accordion>summary{
+  font-family:"UnGraphic Korean Titles",var(--font-display),"Syne",sans-serif;
+}
+/* Smaller archive and résumé headings retain their existing Latin font. */
+.record h3,.cv h2,.video-art-title h3,.music-heading{
+  font-family:"UnGraphic Korean Titles","Pretendard","Noto Sans KR",sans-serif;
+}
