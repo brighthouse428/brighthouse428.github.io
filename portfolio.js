@@ -10,8 +10,11 @@ function record(item,extra=false){let name=tr(item.title), date=item.year||"", s
 function renderMusic(){
 let root=one("#musicProjects"); if(!root)return;
 root.innerHTML=D.music.projects.map(m=>'<article class="music-project"><div class="music-visual '+(!m.image?"fallback":"")+'">'+(m.image?'<img src="'+e(m.image)+'" alt="'+e(tr(m.title))+' — music category archive photo" loading="lazy">':"")+'</div><div class="music-info"><p class="micro">'+e(tr(m.label))+'</p><h2>'+e(tr(m.title))+'</h2><p>'+e(tr(m.description))+'</p>'+link(m.url,D.labels[lang].external,"underlink")+'<h3 class="music-heading">'+e(D.labels[lang].discography)+'</h3><div class="record-list">'+m.releases.map(r=>record(r)).join("")+'</div></div></article>').join("");
-const p=one("#musicPerformances");if(p)p.innerHTML=D.music.performance.map(x=>record({...x,url:x.link,project:tr(x.description)})).join("");
-const a=one("#albumArchive");if(a)a.innerHTML=D.music.archive.map(x=>record(x)).join("");
+const p=one("#musicPerformances");if(p)p.innerHTML=D.music.performance.map(x=>{
+  const extra=(x.extraLinks||[]).map(a=>link(a.url,tr(a.label),"music-extra-link")).join(" ");
+  return '<div class="record"><time>'+e(x.year)+'</time><div><h3>'+e(tr(x.title))+'</h3>'+extra+'</div><p>'+e(tr(x.description))+'</p>'+(x.link?'<a href="'+e(x.link)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e(tr(x.title))+' — '+e(D.labels[lang].external)+'">↗</a>':'<span class="no-link">—</span>')+'</div>';
+}).join("");
+const a=one("#albumArchive");if(a)a.innerHTML=D.music.archive.map(x=>record({...x,project:tr(x.project)})).join("");
 }
 function videoEmbed(media,button){const id=media.video;if(!/^[\w-]{11}$/.test(id))return;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";frame.allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture;web-share";frame.allowFullscreen=true;frame.title=tr(media.title);frame.style.cssText="width:100%;height:100%;min-height:300px;border:0;position:absolute;inset:0";button.parentNode.appendChild(frame);button.remove()}
 
