@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-<link rel="stylesheet" href="portfolio.css?v=suit600-400-hierarchy-20261214"><link rel="stylesheet" href="bright-house-epk.css?v=spotify-only-20261214">
+<link rel="stylesheet" href="portfolio.css?v=suit600-400-hierarchy-20261214"><link rel="stylesheet" href="bright-house-epk.css?v=gallery-lightbox-20261214">
 </head><body class="bh-epk">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="epk-header">
@@ -49,14 +49,43 @@
  <a class="epk-video-card" href="https://www.youtube.com/watch?v=iCgixSf5kgc" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="https://i.ytimg.com/vi/iCgixSf5kgc/hqdefault.jpg" alt=""><span>MUSIC & MOVEMENT FILM / RAAS STUDIO</span><h3>Kali’s Veil <em>↗</em></h3></a>
  </div>
 </section>
-<section class="epk-gallery" aria-label="Bright House photo gallery"><div class="epk-gallery-head"><p class="epk-eyebrow">04 / PHOTO ARCHIVE</p><h2>Images <span>from the project</span></h2></div><div class="epk-gallery-grid"><img src="assets/epk/outdoor-live.webp" loading="lazy" alt="Bright House vocal performance outdoors"><img src="assets/epk/portrait.webp" loading="lazy" alt="Bright House artist portrait"><img src="assets/epk/blue-portrait.webp" loading="lazy" alt="Bright House in a blue-toned artist portrait"><img src="assets/epk/live-duo.webp" loading="lazy" alt="Electronic music and geomungo performance"><img src="assets/bright-house-live-original.webp" loading="lazy" alt="Bright House performing with geomungo player Woo Jiwon"></div></section>
+<section class="epk-gallery" aria-label="Bright House photo gallery"><div class="epk-gallery-head"><p class="epk-eyebrow">04 / PHOTO ARCHIVE</p><h2>Images <span>from the project</span></h2></div><div class="epk-gallery-grid"><button class="epk-gallery-open" type="button" data-image="0" aria-label="Bright House vocal performance outdoors — enlarge"><img src="assets/epk/outdoor-live.webp" loading="lazy" alt="Bright House vocal performance outdoors"></button><button class="epk-gallery-open" type="button" data-image="1" aria-label="Bright House artist portrait — enlarge"><img src="assets/epk/portrait.webp" loading="lazy" alt="Bright House artist portrait"></button><button class="epk-gallery-open" type="button" data-image="2" aria-label="Bright House in a blue-toned artist portrait — enlarge"><img src="assets/epk/blue-portrait.webp" loading="lazy" alt="Bright House in a blue-toned artist portrait"></button><button class="epk-gallery-open" type="button" data-image="3" aria-label="Electronic music and geomungo performance — enlarge"><img src="assets/epk/live-duo.webp" loading="lazy" alt="Electronic music and geomungo performance"></button><button class="epk-gallery-open" type="button" data-image="4" aria-label="Bright House performing with geomungo player Woo Jiwon — enlarge"><img src="assets/bright-house-live-original.webp" loading="lazy" alt="Bright House performing with geomungo player Woo Jiwon"></button></div></section>
 <section class="epk-contact" id="contact"><div><p class="epk-eyebrow">05 / BOOKING & CONTACT</p><h2>Get in touch<span>.</span></h2><p data-ko="공연, 페스티벌, 전시, 협업 문의" data-en="For live bookings, festivals, exhibitions and collaborations">공연, 페스티벌, 전시, 협업 문의</p><a class="epk-mail" href="mailto:witchsky@naver.com?subject=Bright%20House%20Booking%20Inquiry">witchsky@naver.com ↗</a></div><nav aria-label="Artist social links"><a href="https://www.instagram.com/brighthouse428/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://www.youtube.com/@brighthouse_428" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a><a href="https://linktr.ee/brighthouse428" target="_blank" rel="noopener noreferrer">LINKTREE ↗</a><a href="music.html" data-ko="← 포트폴리오로 돌아가기" data-en="← Back to portfolio">← 포트폴리오로 돌아가기</a></nav></section>
-</main><footer class="epk-footer"><span>© 2026 BRIGHT HOUSE / KANG HYUN WOO</span><span>SEOUL, SOUTH KOREA</span></footer>
+</main><dialog class="epk-photo-dialog" id="epkPhotoDialog" aria-label="Photo preview">
+ <div class="epk-photo-toolbar"><span id="epkPhotoCount" aria-live="polite"></span><div class="epk-photo-actions"><a id="epkPhotoDownload" download href="assets/epk/portrait.webp" data-ko="원본 다운로드 ↓" data-en="Download original ↓">원본 다운로드 ↓</a><button type="button" id="epkPhotoClose" data-ko="닫기 ×" data-en="Close ×">닫기 ×</button></div></div>
+ <div class="epk-photo-view"><button type="button" id="epkPhotoPrev" aria-label="Previous image">‹</button><img id="epkPhotoFull" alt="" src="assets/epk/portrait.webp"><button type="button" id="epkPhotoNext" aria-label="Next image">›</button></div>
+</dialog><footer class="epk-footer"><span>© 2026 BRIGHT HOUSE / KANG HYUN WOO</span><span>SEOUL, SOUTH KOREA</span></footer>
 <script>
 (function(){
 const buttons={ko:document.getElementById("epkKo"),en:document.getElementById("epkEn")};
 function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-ko][data-en]").forEach(el=>{el.textContent=el.getAttribute("data-"+lang)});Object.keys(buttons).forEach(k=>buttons[k].setAttribute("aria-pressed",String(k===lang)));try{localStorage.setItem("khw-language",lang)}catch(e){}}
 buttons.ko.addEventListener("click",()=>setLang("ko"));buttons.en.addEventListener("click",()=>setLang("en"));
 let saved="ko";try{if(localStorage.getItem("khw-language")==="en")saved="en"}catch(e){}setLang(saved);
+})();
+
+(function(){
+const gallery=[{src:"assets/epk/outdoor-live.webp",alt:"Bright House vocal performance outdoors"},{src:"assets/epk/portrait.webp",alt:"Bright House artist portrait"},{src:"assets/epk/blue-portrait.webp",alt:"Bright House in a blue-toned artist portrait"},{src:"assets/epk/live-duo.webp",alt:"Electronic music and geomungo performance"},{src:"assets/bright-house-live-original.webp",alt:"Bright House performing with geomungo player Woo Jiwon"}];
+const dialog=document.getElementById("epkPhotoDialog");
+const full=document.getElementById("epkPhotoFull");
+const download=document.getElementById("epkPhotoDownload");
+const count=document.getElementById("epkPhotoCount");
+let selected=0;
+function setPhoto(i){
+ selected=(i+gallery.length)%gallery.length;
+ const photo=gallery[selected];full.src=photo.src;full.alt=photo.alt;
+ download.href=photo.src;download.download="Bright-House-Photo-"+String(selected+1).padStart(2,"0")+".webp";
+ count.textContent=String(selected+1).padStart(2,"0")+" / "+String(gallery.length).padStart(2,"0");
+}
+document.querySelectorAll(".epk-gallery-open").forEach(button=>button.addEventListener("click",()=>{
+ setPhoto(Number(button.dataset.image));dialog.showModal();
+}));
+document.getElementById("epkPhotoClose").addEventListener("click",()=>dialog.close());
+document.getElementById("epkPhotoPrev").addEventListener("click",()=>setPhoto(selected-1));
+document.getElementById("epkPhotoNext").addEventListener("click",()=>setPhoto(selected+1));
+dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+dialog.addEventListener("keydown",event=>{
+ if(event.key==="ArrowLeft"){event.preventDefault();setPhoto(selected-1);}
+ if(event.key==="ArrowRight"){event.preventDefault();setPhoto(selected+1);}
+});
 })();
 </script></body></html>
