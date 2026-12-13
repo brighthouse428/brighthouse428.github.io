@@ -146,3 +146,6 @@
  .bh-epk .epk-hero-media .epk-profile-links{padding:15px 22px;gap:18px;min-height:60px}
  .bh-epk .epk-hero-media .epk-profile-links a{font-size:11px}
 }
+
+/* Photo archive keeps only the quiet section number; gallery follows underneath. */
+.bh-epk .epk-gallery-head{margin-bottom:25px}
