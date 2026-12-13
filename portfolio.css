@@ -15,3 +15,21 @@
 @media(max-width:1050px){.header{padding-inline:27px}.nav{gap:18px;margin-right:24px}.hero-main{padding-inline:48px}.hero-index{left:48px;right:48px}.hero h1{font-size:9vw}.practice-thumb{height:245px}.section{padding-inline:50px}.record{grid-template-columns:95px 1fr 105px 25px}}
 @media(max-width:750px){.header{height:72px;padding:0 21px}.brand{font-size:13px}.nav{display:none;position:absolute;left:12px;right:12px;top:72px;background:var(--bg);padding:25px;flex-direction:column;align-items:flex-start;gap:8px;box-shadow:0 18px 27px #101b2b18}.nav.open{display:flex}.nav a{padding:5px}.nav a.current:after,.nav a:hover:after{bottom:0}.header-controls{gap:18px}#menuBtn{display:block}.hero{grid-template-columns:1fr}.hero-main{min-height:600px;padding:55px 25px 80px}.hero h1{font-size:clamp(76px,14vw,108px)}.hero-index{left:25px;right:25px}.hero-aside{min-height:420px;padding:55px 20px}.hero-photo-holder{width:220px}.section,.page-top{padding:70px 24px}.section-heading{display:block}.section-heading>p{margin:20px 0 0}.section-heading h2{font-size:45px}.practice-grid{grid-template-columns:1fr;gap:44px}.practice-thumb{height:300px}.about-strip,.contact-strip{display:block;padding:75px 24px}.about-strip h2,.contact-strip h2{margin:22px 0}.contact-strip>div{margin-top:25px}.footer{padding:28px 24px;display:block}.footer>a{display:block;margin-top:15px}.page-top h1{font-size:80px}.page-top{padding-block:75px}.music-project,.about-profile,.visual-feature{grid-template-columns:1fr}.music-project{gap:30px}.music-visual{height:340px;max-width:400px}.media-grid{grid-template-columns:1fr}.media-cover{height:250px}.record{grid-template-columns:80px 1fr 22px;gap:12px}.record p{display:none}.record-extended>div p{display:block}.vj-record{grid-template-columns:55px 1fr;gap:8px}.vj-record .venue,.vj-record .role{grid-column:2}.about-side img{max-width:350px}.visual-feature>img{height:260px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* 2026-12-13 compact editorial headings */
+.page-top{padding-top:58px;padding-bottom:64px}
+.page-top h1{font-size:clamp(48px,6.1vw,92px);line-height:1.07;margin:14px 0 18px;letter-spacing:-.065em}
+.page-lead{font-size:clamp(18px,2vw,25px);margin-bottom:8px}
+.page-descr{margin:8px 0 0}
+.hero{min-height:570px}
+.hero-aside{min-height:535px}
+.hero h1{font-size:clamp(58px,6vw,96px);line-height:.96;margin:20px 0 28px}
+.hero-main{padding-top:56px;padding-bottom:74px}
+@media(max-width:750px){
+.page-top{padding:50px 24px 56px}
+.page-top h1{font-size:clamp(46px,9vw,68px);margin:12px 0 15px}
+.page-lead{font-size:19px}
+.hero-main{min-height:495px}
+.hero h1{font-size:clamp(65px,13vw,88px)}
+.hero-aside{min-height:375px}
+}
