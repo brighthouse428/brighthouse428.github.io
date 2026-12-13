@@ -10,7 +10,9 @@ function record(item,extra=false){let name=tr(item.title), date=item.year||"", s
 function renderMusic(){
 let root=one("#musicProjects"); if(!root)return;
 root.innerHTML=D.music.projects.map(m=>'<article class="music-project"><div class="music-visual '+(!m.image?"fallback":"")+'">'+(m.image?'<img src="'+e(m.image)+'" alt="'+e(tr(m.title))+' — music category archive photo" loading="lazy">':"")+'</div><div class="music-info"><p class="micro">'+e(tr(m.label))+'</p><h2>'+e(tr(m.title))+'</h2><p>'+e(tr(m.description))+'</p>'+link(m.url,D.labels[lang].external,"underlink")+'<h3 class="music-heading">'+e(D.labels[lang].discography)+'</h3><div class="record-list">'+m.releases.map(r=>record(r)).join("")+'</div></div></article>').join("");
-const p=one("#musicPerformances");if(p)p.innerHTML=D.music.performance.map(x=>{
+const releaseTitles=new Set([...D.music.projects.flatMap(m=>m.releases||[]),...D.music.archive].flatMap(r=>[tr(r.title).trim().toLocaleLowerCase(),typeof r.title==="object"?String(r.title.en||"").trim().toLocaleLowerCase():""]).filter(Boolean));
+const liveOnly=D.music.performance.filter(x=>!releaseTitles.has(tr(x.title).trim().toLocaleLowerCase()));
+const p=one("#musicPerformances");if(p)p.innerHTML=liveOnly.map(x=>{
   const extra=(x.extraLinks||[]).map(a=>link(a.url,tr(a.label),"music-extra-link")).join(" ");
   return '<div class="record"><time>'+e(x.year)+'</time><div><h3>'+e(tr(x.title))+'</h3>'+extra+'</div><p>'+e(tr(x.description))+'</p>'+(x.link?'<a href="'+e(x.link)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e(tr(x.title))+' — '+e(D.labels[lang].external)+'">↗</a>':'<span class="no-link">—</span>')+'</div>';
 }).join("");
