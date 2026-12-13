@@ -35,7 +35,7 @@ function renderMedia(){
     const title=tr(m.title);
     const alt=e(tr(m.imageAlt)||title);
     const visual=m.image?'<img loading="lazy" src="'+e(m.image)+'" alt="'+alt+'">':m.imageChunks?'<img class="chunked-image" data-chunk-count="'+m.imageChunks+'" data-chunk-key="'+e(m.id)+'" alt="'+alt+'">':'<span class="cover-title">'+e(title)+'</span>';
-    const videoButton=m.video?'<button type="button" class="video-play" data-id="'+e(m.id)+'">'+e(m.id==="drawing"?D.labels[lang].watchPerformance:D.labels[lang].workWatch)+' ▶</button>':"";
+    const videoButton=m.video&&!m.videoUrl?'<button type="button" class="video-play" data-id="'+e(m.id)+'">'+e(m.id==="drawing"?D.labels[lang].watchPerformance:D.labels[lang].workWatch)+' ▶</button>':"";
     const youtubeLink=m.videoUrl?link(m.videoUrl,m.id==="drawing"?D.labels[lang].watchPerformance:D.labels[lang].workWatch,"media-text-link"):"";
     const detailLinks=(m.links||[]).map(v=>link(v.url,tr(v.label),"media-text-link")).join("");
     return '<article class="media-card"><div class="media-cover">'+visual+'</div><div class="media-item-number">'+String(i+1).padStart(2,"0")+'</div><h3>'+e(title)+'</h3><p class="meta">'+e(m.year)+' / '+e(tr(m.role))+'</p><p class="desc">'+e(tr(m.desc))+'</p><div class="link-row">'+youtubeLink+detailLinks+videoButton+'</div></article>';
