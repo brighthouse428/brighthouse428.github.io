@@ -33,3 +33,25 @@
 .hero h1{font-size:clamp(65px,13vw,88px)}
 .hero-aside{min-height:375px}
 }
+
+/* 2026-12-13 — Haze Archive typography, Instrument Serif + MaruBuri + Pretendard */
+body{font-family:"Pretendard","Noto Sans KR",sans-serif}
+.brand,.nav,.languages,.micro,.photo-caption,.hero-index,.record,.cv-entry,.underlink,.footer,.hero-caption,.page-descr,.about-strip p,.contact-strip p,.music-info>p,.media-card .desc,.media-card .meta,.visual-feature p{font-family:"Pretendard","Noto Sans KR",sans-serif}
+.hero h1,.page-top h1,.section-heading h2,.about-strip h2,.contact-strip h2,.music-info h2,.heading-row h2,.music-project h2,.feature-copy h2,.record-list+.vj-year,.vj-year,.practice-card h3,.media-card h3{
+  font-family:"Instrument Serif","MaruBuri","Noto Serif KR",Georgia,serif;
+  font-weight:400;
+  font-synthesis:none;
+  letter-spacing:-.035em;
+}
+.hero h1{font-size:clamp(62px,6.7vw,106px);line-height:.96;letter-spacing:-.045em}
+.page-top h1{font-size:clamp(46px,5.5vw,82px);line-height:1.12;margin:14px 0 18px;letter-spacing:-.025em}
+.section-heading h2{font-size:clamp(36px,4.4vw,63px)}
+.heading-row h2{font-size:clamp(32px,3.7vw,54px)}
+.practice-card h3{font-size:clamp(25px,2.4vw,36px)}
+.media-card h3{font-size:clamp(22px,2.2vw,29px)}
+.record h3,.cv h2{font-family:"Pretendard","Noto Sans KR",sans-serif}
+.hero-statement,.page-lead{font-family:"MaruBuri","Noto Serif KR",serif;font-weight:400;letter-spacing:-.025em}
+@media(max-width:750px){
+  .hero h1{font-size:clamp(64px,12vw,91px)}
+  .page-top h1{font-size:clamp(43px,8.5vw,64px)}
+}
