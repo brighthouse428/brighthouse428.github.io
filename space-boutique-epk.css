@@ -50,3 +50,7 @@
 .sb-epk .sb-hero-title:not(.sb-logo-ready) .sb-title-logo{display:none}
 @media(max-width:1020px){.sb-epk .sb-hero-title{min-height:115px}}
 @media(max-width:700px){.sb-epk .sb-hero-title{min-height:85px;margin:20px 0 26px!important;width:min(100%,420px)}.sb-epk .sb-title-logo{max-height:180px}.sb-epk .sb-title-fallback{font-size:clamp(40px,9vw,66px)}}
+
+/* English-only title wordmark enlargement; Korean artwork stays unchanged. */
+.sb-epk #sbLogoEn{transform:scale(1.15);transform-origin:left center}
+@media(max-width:700px){.sb-epk #sbLogoEn{transform:scale(1.1)}}
