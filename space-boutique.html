@@ -49,6 +49,7 @@
 <div class="epk-gallery-head"><p class="epk-eyebrow">04 / PHOTO ARCHIVE</p></div>
 <div class="epk-gallery-controls"><span data-ko="공연 사진을 좌우로 밀어보세요 · 사진을 눌러 크게 보기" data-en="Swipe or scroll · Click to enlarge">공연 사진을 좌우로 밀어보세요 · 사진을 눌러 크게 보기</span><div class="epk-gallery-arrows"><button type="button" id="epkGalleryPrev" aria-label="Previous photos">←</button><button type="button" id="epkGalleryNext" aria-label="Next photos">→</button></div></div>
 <div class="epk-gallery-grid" id="epkGalleryTrack" tabindex="0" role="region" aria-label="Space Boutique concert photographs, scroll horizontally">
+<button class="epk-gallery-open sb-pending-photo" type="button" data-image="14" aria-label="Enlarge Space Boutique band portrait"><img src="assets/space-boutique-band-original.webp" loading="lazy" alt="Space Boutique four-member band portrait"></button>
 <button class="epk-gallery-open sb-pending-photo" type="button" data-image="0" aria-label="Enlarge concert photo 1"><img src="assets/space-boutique-epk/01.webp" loading="lazy" alt="Space Boutique concert photo 1"></button>
 <button class="epk-gallery-open sb-pending-photo" type="button" data-image="1" aria-label="Enlarge concert photo 2"><img src="assets/space-boutique-epk/02.webp" loading="lazy" alt="Space Boutique concert photo 2"></button>
 <button class="epk-gallery-open sb-pending-photo" type="button" data-image="3" aria-label="Enlarge concert photo 4"><img src="assets/space-boutique-epk/04.webp" loading="lazy" alt="Space Boutique concert photo 4"></button>
@@ -78,7 +79,7 @@ let saved="ko";try{if(localStorage.getItem("khw-language")==="en")saved="en"}cat
   const img=button.querySelector("img");
   img.addEventListener("error",()=>{button.hidden=true;});
   img.addEventListener("load",()=>{button.hidden=false;});
-  button.addEventListener("click",()=>{current=i;show(i);dialog.showModal();});
+  button.addEventListener("click",()=>{current=Number(button.dataset.image);show(current);dialog.showModal();});
  });
  function visiblePhotos(){return photos.filter(b=>!b.hidden)}
  function show(index){
