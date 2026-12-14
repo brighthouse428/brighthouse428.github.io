@@ -40,3 +40,13 @@
 .sb-history-record span:first-child{font-size:11px;color:#6c7b90}.sb-history-record strong{font-size:15px;font-weight:500}.sb-history-record span:last-child{grid-column:2;font-size:12px;color:#78859a;margin-top:5px}
 .sb-history-source{display:flex;flex-wrap:wrap;gap:22px;margin-top:25px}.sb-history-source a{font-size:10px;letter-spacing:.06em;border-bottom:1px solid;padding-bottom:6px}
 @media(max-width:700px){.sb-epk .sb-history{display:block}.sb-epk .sb-history .epk-section-heading{margin-bottom:32px}.sb-history-record{grid-template-columns:95px 1fr;gap:10px}}
+
+/* Localized official band wordmarks in hero. */
+.sb-epk .sb-hero-title{display:block!important;margin:25px 0 32px!important;width:min(100%,560px);max-width:100%;line-height:1.1;min-height:145px}
+.sb-epk .sb-title-logo{display:block;width:100%;height:auto;max-height:245px;object-fit:contain;object-position:left center}
+.sb-epk .sb-title-logo[hidden]{display:none!important}
+.sb-epk .sb-title-fallback{display:block;font-family:"Syne","Pretendard",sans-serif;font-size:clamp(40px,5vw,80px);font-weight:650;line-height:1.06;letter-spacing:-.06em;overflow-wrap:anywhere}
+.sb-epk .sb-hero-title.sb-logo-ready .sb-title-fallback{display:none}
+.sb-epk .sb-hero-title:not(.sb-logo-ready) .sb-title-logo{display:none}
+@media(max-width:1020px){.sb-epk .sb-hero-title{min-height:115px}}
+@media(max-width:700px){.sb-epk .sb-hero-title{min-height:85px;margin:20px 0 26px!important;width:min(100%,420px)}.sb-epk .sb-title-logo{max-height:180px}.sb-epk .sb-title-fallback{font-size:clamp(40px,9vw,66px)}}
