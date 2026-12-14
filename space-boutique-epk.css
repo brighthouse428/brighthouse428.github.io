@@ -29,3 +29,14 @@
 .sb-epk .epk-gallery-grid .epk-gallery-open:first-child img{object-position:center}
 @media(max-width:850px){.sb-epk .epk-gallery-grid{grid-auto-columns:calc((100% - 24px)/3)}}
 @media(max-width:700px){.sb-epk .epk-gallery-grid{grid-auto-columns:calc((100% - 12px)/2)}}
+
+/* Sourced band history & selected performance chronology. */
+.sb-epk .sb-history{display:grid;grid-template-columns:1fr 1.3fr;gap:6%;background:#e9edf4}
+.sb-epk .sb-history .epk-section-heading{display:block;margin:0}
+.sb-epk .sb-history .epk-section-heading h2{margin-top:28px}
+.sb-history-content{max-width:760px}
+.sb-history-content>p:first-child{font-size:15px;line-height:2.05;color:#617084;word-break:keep-all;margin:0 0 36px}
+.sb-history-record{display:grid;grid-template-columns:115px 1fr;column-gap:22px;padding:17px 0;border-top:1px solid #c8cfda;align-items:baseline}
+.sb-history-record span:first-child{font-size:11px;color:#6c7b90}.sb-history-record strong{font-size:15px;font-weight:500}.sb-history-record span:last-child{grid-column:2;font-size:12px;color:#78859a;margin-top:5px}
+.sb-history-source{display:flex;flex-wrap:wrap;gap:22px;margin-top:25px}.sb-history-source a{font-size:10px;letter-spacing:.06em;border-bottom:1px solid;padding-bottom:6px}
+@media(max-width:700px){.sb-epk .sb-history{display:block}.sb-epk .sb-history .epk-section-heading{margin-bottom:32px}.sb-history-record{grid-template-columns:95px 1fr;gap:10px}}
