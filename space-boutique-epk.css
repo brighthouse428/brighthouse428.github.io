@@ -1,0 +1,21 @@
+/* Space Boutique EPK — inherits Bright House editorial layouts without its chrome branding. */
+.sb-epk .epk-hero-copy{padding-top:64px}
+.sb-epk .epk-hero h1{font-family:"Syne",sans-serif;line-height:.96;letter-spacing:-.075em;font-weight:600;font-size:clamp(64px,6.2vw,108px);overflow-wrap:anywhere;margin:42px 0 42px}
+.sb-epk .epk-hero-photo{background:#dae1ed}
+.sb-epk .epk-hero-photo img{object-fit:cover;object-position:center 28%}
+.sb-epk .epk-hero-media .epk-profile-links{min-height:65px}
+.sb-epk .epk-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sb-epk .epk-releases{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sb-epk .epk-release-meta{gap:9px}
+.sb-epk .epk-release-meta h3{flex:1 1 100%}
+.sb-members{margin-top:42px;padding:27px 0;border-top:1px solid #c8cfda}
+.sb-members .epk-eyebrow{margin-bottom:20px}
+.sb-members>div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #d4dae2;font-size:13px;color:#293647}
+.sb-members>div span:last-child{color:#69788d;text-align:right}
+.sb-press-photo{width:min(420px,100%);margin-top:20px}
+.sb-press-photo a{display:block;width:100%}
+.sb-press-photo img{width:100%;height:auto;max-height:550px;object-fit:contain;object-position:left center}
+.sb-press-photo a>span{display:inline-block;margin-top:14px;padding-bottom:7px;border-bottom:1px solid currentColor;font-size:12px;letter-spacing:.03em}
+.sb-press-photo a:hover{opacity:.8}
+@media(max-width:1020px){.sb-epk .epk-releases{grid-template-columns:repeat(2,minmax(0,1fr))}.sb-epk .epk-hero h1{font-size:clamp(57px,6vw,90px)}}
+@media(max-width:700px){.sb-epk .epk-hero-copy{padding:40px 25px 55px}.sb-epk .epk-hero h1{font-size:clamp(50px,12vw,82px);margin:25px 0 28px}.sb-epk .epk-releases,.sb-epk .epk-video-grid{grid-template-columns:1fr}.sb-epk .epk-hero-photo{height:430px}.sb-epk .epk-hero-photo img{object-position:center 23%}}
