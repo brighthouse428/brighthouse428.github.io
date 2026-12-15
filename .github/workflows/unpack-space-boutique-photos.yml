@@ -1,0 +1,41 @@
+name: Unpack Space Boutique EPK photos
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack-space-boutique-photos.yml'
+      - 'assets/space-boutique-epk/space-boutique-new-photos.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Unpack uploaded photos
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+          folder=Path('assets/space-boutique-epk')
+          source=folder/'space-boutique-new-photos.zip'
+          with ZipFile(source) as z:
+              pictures=[name for name in z.namelist() if name.lower().endswith(('.webp','.jpg','.jpeg','.png')) and not name.startswith('__MACOSX/')]
+              assert len(pictures)==5, f'Expected 5 photos, got {len(pictures)}: {pictures}'
+              # The ZIP was produced with these numbered filenames.
+              for entry in pictures:
+                  destination=folder/Path(entry).name
+                  if destination.name not in {f'{n}.webp' for n in range(15,20)}:
+                      raise ValueError(f'Unexpected image filename: {entry}')
+                  with z.open(entry) as source_file, destination.open('wb') as destination_file:
+                      shutil.copyfileobj(source_file,destination_file)
+          PY
+      - name: Commit image files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/space-boutique-epk/{15,16,17,18,19}.webp
+          git diff --cached --quiet || (git commit -m "Publish five Space Boutique EPK gallery photos" && git push)
